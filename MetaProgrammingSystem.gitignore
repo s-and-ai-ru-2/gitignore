@@ -13,4 +13,6 @@ source_gen.caches
 test_gen
 test_gen.caches
 TEST-*.xml
+# Also covers junitvmwatcher*.properties (see top of file); Git applies the
+# last matching rule, so this broader line is the one that decides those files.
 junit*.properties

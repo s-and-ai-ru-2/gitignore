@@ -1,0 +1,20 @@
+== full template ==
+PASS  workspace.xml                      -> line 1: workspace.xml   [expected ignored=True rule=workspace.xml]
+PASS  a/b/workspace.xml                  -> line 1: workspace.xml   [expected ignored=True rule=workspace.xml]
+PASS  workspace.xml.bak                  -> not ignored   [expected ignored=False rule=None]
+PASS  my-workspace.xml                   -> not ignored   [expected ignored=False rule=None]
+PASS  junitvmwatcher.properties          -> line 18: junit*.properties   [expected ignored=True rule=junit*.properties]
+PASS  junitvmwatcher42.properties        -> line 18: junit*.properties   [expected ignored=True rule=junit*.properties]
+PASS  sub/junitvmwatcher7.properties     -> line 18: junit*.properties   [expected ignored=True rule=junit*.properties]
+PASS  junitvmwatcher42.txt               -> not ignored   [expected ignored=False rule=None]
+PASS  myjunitvmwatcher.properties        -> not ignored   [expected ignored=False rule=None]
+PASS  build.properties                   -> line 3: build.properties   [expected ignored=True rule=build.properties]
+PASS  app/build.properties               -> line 3: build.properties   [expected ignored=True rule=build.properties]
+PASS  build.properties.bak               -> not ignored   [expected ignored=False rule=None]
+PASS  mybuild.properties                 -> not ignored   [expected ignored=False rule=None]
+== line 2 alone ==
+PASS  junitvmwatcher42.properties        -> line 1: junitvmwatcher*.properties   [expected ignored=True rule=junitvmwatcher*.properties]
+PASS  junit_other.properties             -> not ignored   [expected ignored=False rule=None]
+git version 2.54.0 (Apple Git-157)
+python 3.9.6
+RESULT: ALL PASSED
