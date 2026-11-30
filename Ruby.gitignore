@@ -1,3 +1,5 @@
+# Gem packages and compiled Ruby bytecode are build outputs.
+# The root .config directory is Ruby tooling state, but nested configs remain visible.
 *.gem
 *.rbc
 /.config

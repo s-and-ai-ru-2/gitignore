@@ -1,0 +1,64 @@
+{
+  "task": "R46-T038",
+  "template": "Ruby.gitignore",
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "python_version": "Python 3.14.7",
+  "expected_vs_actual": [
+    {
+      "fixture": "dist/sample.gem",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*.gem",
+      "actual_rule": ".gitignore:3:*.gem\tdist/sample.gem",
+      "git_status": ""
+    },
+    {
+      "fixture": "cache/sample.rbc",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*.rbc",
+      "actual_rule": ".gitignore:4:*.rbc\tcache/sample.rbc",
+      "git_status": ""
+    },
+    {
+      "fixture": ".config",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "/.config",
+      "actual_rule": ".gitignore:5:/.config\t.config",
+      "git_status": ""
+    },
+    {
+      "fixture": "src/sample.rb",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/sample.rb"
+    },
+    {
+      "fixture": "src/sample.gem.rb",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/sample.gem.rb"
+    },
+    {
+      "fixture": "src/sample.rbc.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/sample.rbc.txt"
+    },
+    {
+      "fixture": "nested/.config",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? nested/.config"
+    }
+  ]
+}
