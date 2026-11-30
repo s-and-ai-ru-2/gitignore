@@ -1,0 +1,29 @@
+Task: R46-T032 (R.gitignore)
+Git version: git version 2.43.0
+Python version: 3.13.18
+Template: R.gitignore
+
+Checks:
+  - .Rhistory | expected=ignored rule=.Rhistory | actual=exit:0 line:2 pattern:.Rhistory | root .Rhistory
+  - analysis/.Rhistory | expected=ignored rule=.Rhistory | actual=exit:0 line:2 pattern:.Rhistory | nested (depth 1) .Rhistory
+  - pkg/tests/.Rhistory | expected=ignored rule=.Rhistory | actual=exit:0 line:2 pattern:.Rhistory | nested (depth 2) .Rhistory
+  - .Rapp.history | expected=ignored rule=.Rapp.history | actual=exit:0 line:3 pattern:.Rapp.history | root .Rapp.history
+  - analysis/.Rapp.history | expected=ignored rule=.Rapp.history | actual=exit:0 line:3 pattern:.Rapp.history | nested (depth 1) .Rapp.history
+  - pkg/tests/.Rapp.history | expected=ignored rule=.Rapp.history | actual=exit:0 line:3 pattern:.Rapp.history | nested (depth 2) .Rapp.history
+  - .RData | expected=ignored rule=.RData | actual=exit:0 line:6 pattern:.RData | root .RData
+  - analysis/.RData | expected=ignored rule=.RData | actual=exit:0 line:6 pattern:.RData | nested (depth 1) .RData
+  - pkg/tests/.RData | expected=ignored rule=.RData | actual=exit:0 line:6 pattern:.RData | nested (depth 2) .RData
+  - history.R | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: history.R
+  - analysis/.Rhistory.bak | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: .Rhistory.bak
+  - pkg/Rapp.history | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: Rapp.history without the leading dot
+  - pkg/tests/.RData2 | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: .RData2
+  - pkg_1.0.tar.gz | expected=ignored rule=/*.tar.gz | actual=exit:0 line:16 pattern:/*.tar.gz | root-anchored /*.tar.gz matches at root
+  - analysis/pkg_1.0.tar.gz | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | root-anchored /*.tar.gz does NOT match nested path
+
+git status --porcelain -uall:
+  ?? .gitignore
+  ?? analysis/.Rhistory.bak
+  ?? analysis/pkg_1.0.tar.gz
+  ?? history.R
+  ?? pkg/Rapp.history
+  ?? pkg/tests/.RData2

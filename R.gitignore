@@ -1,8 +1,8 @@
-# History files
+# History files (unanchored: match at repository root and in any subdirectory)
 .Rhistory
 .Rapp.history
 
-# Session Data files
+# Session Data files (unanchored: match at repository root and in any subdirectory)
 .RData
 .RDataTmp
 
