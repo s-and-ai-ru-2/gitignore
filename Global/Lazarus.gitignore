@@ -1,4 +1,5 @@
 # Lazarus compiler-generated binaries (safe to delete)
+# No trailing '/', so these match files and directories alike (backup/ below matches directories only)
 *.exe
 *.dll
 *.so
