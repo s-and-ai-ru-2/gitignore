@@ -1,0 +1,87 @@
+{
+  "task": "R46-T040",
+  "template": "Global/Archives.gitignore",
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "python_version": "Python 3.14.7",
+  "project_tree": {
+    "dist/app.7z": "ignored via *.7z",
+    "build/app.jar": "ignored via *.jar",
+    "releases/app.rar": "ignored via *.rar",
+    "src/app.cs": "tracked",
+    "config/archive.toml": "tracked"
+  },
+  "expected_vs_actual": [
+    {
+      "fixture": "dist/app.7z",
+      "classification": "ignored output",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*.7z",
+      "actual_rule": ".gitignore:5:*.7z\tdist/app.7z",
+      "git_status": ""
+    },
+    {
+      "fixture": "build/app.jar",
+      "classification": "ignored output",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*.jar",
+      "actual_rule": ".gitignore:6:*.jar\tbuild/app.jar",
+      "git_status": ""
+    },
+    {
+      "fixture": "releases/app.rar",
+      "classification": "ignored output",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*.rar",
+      "actual_rule": ".gitignore:7:*.rar\treleases/app.rar",
+      "git_status": ""
+    },
+    {
+      "fixture": "src/app.cs",
+      "classification": "tracked input",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/app.cs"
+    },
+    {
+      "fixture": "config/archive.toml",
+      "classification": "tracked input",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? config/archive.toml"
+    },
+    {
+      "fixture": "docs/readme.7z.txt",
+      "classification": "tracked input",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? docs/readme.7z.txt"
+    },
+    {
+      "fixture": "src/library.jar.manifest",
+      "classification": "tracked input",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/library.jar.manifest"
+    },
+    {
+      "fixture": "docs/example.rar.md",
+      "classification": "tracked input",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? docs/example.rar.md"
+    }
+  ]
+}

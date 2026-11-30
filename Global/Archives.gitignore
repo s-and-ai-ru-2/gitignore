@@ -1,3 +1,5 @@
+# Example usage: archive outputs such as dist/app.7z, build/app.jar,
+# and releases/app.rar should be ignored while raw source and config stay tracked.
 # It's better to unpack these files and commit the raw source because
 # git has its own built in compression methods.
 *.7z
