@@ -1,4 +1,6 @@
-# Avoid including Experiment files: they can be created and edited locally to test the ipf files
+# Avoid including local IGOR Pro experiment exports: they can be created and edited
+# locally while testing source (.ipf) files.
+# Common IGOR Pro export variants.
 *.pxp
 *.pxt
 *.uxp
