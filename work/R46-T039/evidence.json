@@ -1,0 +1,83 @@
+{
+  "task": "R46-T039",
+  "template": "Global/CVS.gitignore",
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "python_version": "Python 3.14.7",
+  "expected_vs_actual": [
+    {
+      "fixture": "CVS/Entries",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "**/CVS/*",
+      "actual_rule": ".gitignore:4:**/CVS/*\tCVS/Entries",
+      "git_status": ""
+    },
+    {
+      "fixture": "nested/CVS/Entries",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "**/CVS/*",
+      "actual_rule": ".gitignore:4:**/CVS/*\tnested/CVS/Entries",
+      "git_status": ""
+    },
+    {
+      "fixture": ".cvsignore",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": ".cvsignore",
+      "actual_rule": ".gitignore:5:.cvsignore\t.cvsignore",
+      "git_status": ""
+    },
+    {
+      "fixture": "nested/.cvsignore",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "responsible_rule": "*/.cvsignore",
+      "actual_rule": ".gitignore:6:*/.cvsignore\tnested/.cvsignore",
+      "git_status": ""
+    },
+    {
+      "fixture": "src/Entries",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? src/Entries"
+    },
+    {
+      "fixture": "nested/CVS.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "responsible_rule": null,
+      "actual_rule": "",
+      "git_status": "?? nested/CVS.txt"
+    }
+  ],
+  "alternative_comparison": {
+    "existing": {
+      "rule": "**/CVS/*",
+      "fixture": "nested/CVS/Entries",
+      "ignored": true,
+      "rule_match": ".gitignore:1:**/CVS/*\tnested/CVS/Entries"
+    },
+    "narrower": {
+      "rule": "/CVS/*",
+      "fixture": "nested/CVS/Entries",
+      "ignored": false,
+      "rule_match": ""
+    },
+    "broader": {
+      "rule": "**/*",
+      "fixture": "nested/CVS/Entries",
+      "ignored": true,
+      "rule_match": ".gitignore:1:**/*\tnested/CVS/Entries"
+    },
+    "broader_false_positive": {
+      "rule": "**/*",
+      "fixture": "src/Entries",
+      "ignored": true,
+      "rule_match": ".gitignore:1:**/*\tsrc/Entries"
+    }
+  },
+  "recommendation": "Keep **/CVS/* for nested metadata; /CVS/* alone is a false negative."
+}
