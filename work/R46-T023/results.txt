@@ -1,0 +1,36 @@
+== real template: *.log, Debug/, Release/ ==
+PASS  app.log                -> ignored by line 19: *.log   [expected ignored=True rule=*.log]
+PASS  a/b/app.log            -> ignored by line 19: *.log   [expected ignored=True rule=*.log]
+PASS  app.log.txt            -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  log.txt                -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  Debug/notes.txt        -> ignored by line 27: Debug/   [expected ignored=True rule=Debug/]
+PASS  Debug/sub/notes.txt    -> ignored by line 27: Debug/   [expected ignored=True rule=Debug/]
+PASS  src/Debug/notes.txt    -> ignored by line 27: Debug/   [expected ignored=True rule=Debug/]
+PASS  Release/notes.txt      -> ignored by line 28: Release/   [expected ignored=True rule=Release/]
+PASS  Debugger/notes.txt     -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  Releases/notes.txt     -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== Debug and Release as FILES (trailing slash = directories only) ==
+PASS  Debug                  -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  Release                -> not ignored (no rule matched)   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== negation AFTER *.log (adds: !keep.log) ==
+PASS  keep.log               -> re-included by line 54: !keep.log   [expected ignored=False rule=!keep.log]
+PASS  sub/keep.log           -> re-included by line 54: !keep.log   [expected ignored=False rule=!keep.log]
+PASS  other.log              -> ignored by line 19: *.log   [expected ignored=True rule=*.log]
+PASS  git status --porcelain lists exactly the non-ignored files
+== negation BEFORE *.log (!keep.log put first) ==
+PASS  keep.log               -> ignored by line 20: *.log   [expected ignored=True rule=*.log]
+PASS  other.log              -> ignored by line 20: *.log   [expected ignored=True rule=*.log]
+PASS  git status --porcelain lists exactly the non-ignored files
+== trap: !Debug/keep.txt inside ignored folder ==
+PASS  Debug/keep.txt         -> ignored by line 27: Debug/   [expected ignored=True rule=Debug/]
+PASS  Debug/other.txt        -> ignored by line 27: Debug/   [expected ignored=True rule=Debug/]
+PASS  git status --porcelain lists exactly the non-ignored files
+== workaround: !Debug/ then Debug/* then !Debug/keep.txt ==
+PASS  Debug/keep.txt         -> re-included by line 56: !Debug/keep.txt   [expected ignored=False rule=!Debug/keep.txt]
+PASS  Debug/other.txt        -> ignored by line 55: Debug/*   [expected ignored=True rule=Debug/*]
+PASS  git status --porcelain lists exactly the non-ignored files
+git version 2.54.0 (Apple Git-157)
+python 3.9.6
+RESULT: ALL PASSED
