@@ -1,0 +1,34 @@
+== real template: names as FILES ==
+PASS  build.o                      -> ignored by line 8: *.o   [expected ignored=True rule=*.o]
+PASS  src/build.o                  -> ignored by line 8: *.o   [expected ignored=True rule=*.o]
+PASS  build.ko                     -> ignored by line 9: *.ko   [expected ignored=True rule=*.ko]
+PASS  build.d                      -> ignored by line 5: *.d   [expected ignored=True rule=*.d]
+PASS  build.o.txt                  -> not ignored   [expected ignored=False rule=None]
+PASS  build.ko.txt                 -> not ignored   [expected ignored=False rule=None]
+PASS  build.d.txt                  -> not ignored   [expected ignored=False rule=None]
+PASS  main.c                       -> not ignored   [expected ignored=False rule=None]
+PASS  App.dSYM                     -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== real template: names as DIRECTORIES ==
+PASS  build.o/x.txt                -> ignored by line 8: *.o   [expected ignored=True rule=*.o]
+PASS  build.ko/x.txt               -> ignored by line 9: *.ko   [expected ignored=True rule=*.ko]
+PASS  build.d/x.txt                -> ignored by line 5: *.d   [expected ignored=True rule=*.d]
+PASS  conf.d/app.conf              -> ignored by line 5: *.d   [expected ignored=True rule=*.d]
+PASS  etc/conf.d/app.conf          -> ignored by line 5: *.d   [expected ignored=True rule=*.d]
+PASS  App.dSYM/Contents/info.txt   -> ignored by line 43: *.dSYM/   [expected ignored=True rule=*.dSYM/]
+PASS  objects/x.txt                -> not ignored   [expected ignored=False rule=None]
+PASS  build.dx/x.txt               -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== experiment: rule *.o (no trailing slash) ==
+PASS  lib.o                        -> ignored by line 1: *.o   [expected ignored=True rule=*.o]
+PASS  build.o/x.txt                -> ignored by line 1: *.o   [expected ignored=True rule=*.o]
+PASS  main.c                       -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== experiment: rule *.o/ (trailing slash) ==
+PASS  lib.o                        -> not ignored   [expected ignored=False rule=None]
+PASS  build.o/x.txt                -> ignored by line 1: *.o/   [expected ignored=True rule=*.o/]
+PASS  main.c                       -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+git version 2.54.0 (Apple Git-157)
+python 3.9.6
+RESULT: ALL PASSED

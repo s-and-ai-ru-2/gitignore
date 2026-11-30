@@ -1,4 +1,7 @@
 # Prerequisites
+# Note: *.d, *.o and *.ko have no trailing slash, so they match files AND
+# directories with that name (e.g. a conf.d/ directory is ignored). A trailing
+# slash, as in *.dSYM/ below, restricts a rule to directories only.
 *.d
 
 # Object files
