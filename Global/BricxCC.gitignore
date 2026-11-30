@@ -1,4 +1,5 @@
 # Bricx Command Center IDE
 # http://bricxcc.sourceforge.net
+# Backup and symbol files. To keep one, add a later "!name.bak" line (last matching rule wins)
 *.bak
 *.sym

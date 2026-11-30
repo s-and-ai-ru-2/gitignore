@@ -1,0 +1,43 @@
+Task: R46-T033 (Global/BricxCC.gitignore)
+Git version: git version 2.43.0
+Python version: 3.13.18
+Template: Global/BricxCC.gitignore
+
+Scenario: Real Global/BricxCC.gitignore template
+  - backup.bak | expected=ignored rule=*.bak | actual=exit:0 line:4 pattern:*.bak | matches *.bak at root
+  - src/old.bak | expected=ignored rule=*.bak | actual=exit:0 line:4 pattern:*.bak | matches *.bak in subdirectory
+  - symbols.sym | expected=ignored rule=*.sym | actual=exit:0 line:5 pattern:*.sym | matches *.sym at root
+  - src/debug.sym | expected=ignored rule=*.sym | actual=exit:0 line:5 pattern:*.sym | matches *.sym in subdirectory
+  - main.nxc | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching source file
+  - backup.bak1 | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: .bak1
+  - symbols.sym2 | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: .sym2
+  git status --porcelain -uall:
+    ?? .gitignore
+    ?? backup.bak1
+    ?? main.nxc
+    ?? symbols.sym2
+
+Scenario: Negation after *.bak (last match wins -> important.bak un-ignored)
+  - other.bak | expected=ignored rule=*.bak | actual=exit:0 line:1 pattern:*.bak | ignored by *.bak
+  - important.bak | expected=not-ignored rule=!important.bak | actual=exit:0 line:3 pattern:!important.bak | re-included because !important.bak is last match
+  - symbols.sym | expected=ignored rule=*.sym | actual=exit:0 line:2 pattern:*.sym | ignored by *.sym
+  - main.nxc | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching source file
+  git status --porcelain -uall:
+    ?? .gitignore
+    ?? important.bak
+    ?? main.nxc
+
+Scenario: Negation before *.bak (last match wins -> important.bak still ignored)
+  - other.bak | expected=ignored rule=*.bak | actual=exit:0 line:2 pattern:*.bak | ignored by *.bak
+  - important.bak | expected=ignored rule=*.bak | actual=exit:0 line:2 pattern:*.bak | still ignored because *.bak comes after !important.bak
+  - symbols.sym | expected=ignored rule=*.sym | actual=exit:0 line:3 pattern:*.sym | ignored by *.sym
+  - main.nxc | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching source file
+  git status --porcelain -uall:
+    ?? .gitignore
+    ?? main.nxc
+
+Notes:
+  - For a path re-included by a '!' rule, `git check-ignore -v` still exits 0 and prints
+    the negation pattern (it reports the deciding rule). The check therefore treats
+    exit 0 + pattern starting with '!' as NOT ignored, and confirms it with git status.
+  - Scenario 3 shows order matters: a '!' line placed before *.bak has no effect.
