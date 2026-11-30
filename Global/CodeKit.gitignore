@@ -1,4 +1,6 @@
 # General CodeKit files to ignore
 config.codekit
 config.codekit3
+# Rules above have no slash, so they match at any depth. The leading slash
+# below anchors /min to the repo root: only a top-level min/ is ignored.
 /min

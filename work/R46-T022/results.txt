@@ -1,0 +1,23 @@
+== min as a directory ==
+PASS  config.codekit           -> line 2: config.codekit   [expected ignored=True rule=config.codekit]
+PASS  a/config.codekit         -> line 2: config.codekit   [expected ignored=True rule=config.codekit]
+PASS  a/b/config.codekit       -> line 2: config.codekit   [expected ignored=True rule=config.codekit]
+PASS  config.codekit3          -> line 3: config.codekit3   [expected ignored=True rule=config.codekit3]
+PASS  a/b/config.codekit3      -> line 3: config.codekit3   [expected ignored=True rule=config.codekit3]
+PASS  config.codekit.bak       -> not ignored   [expected ignored=False rule=None]
+PASS  config.codekit33         -> not ignored   [expected ignored=False rule=None]
+PASS  myconfig.codekit         -> not ignored   [expected ignored=False rule=None]
+PASS  min/app.js               -> line 6: /min   [expected ignored=True rule=/min]
+PASS  min/sub/app.js           -> line 6: /min   [expected ignored=True rule=/min]
+PASS  src/min/app.js           -> not ignored   [expected ignored=False rule=None]
+PASS  a/b/min/app.js           -> not ignored   [expected ignored=False rule=None]
+PASS  min.js                   -> not ignored   [expected ignored=False rule=None]
+PASS  minify/app.js            -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+== min as a file ==
+PASS  min                      -> line 6: /min   [expected ignored=True rule=/min]
+PASS  docs/min                 -> not ignored   [expected ignored=False rule=None]
+PASS  git status --porcelain lists exactly the non-ignored files
+git version 2.54.0 (Apple Git-157)
+python 3.9.6
+RESULT: ALL PASSED
