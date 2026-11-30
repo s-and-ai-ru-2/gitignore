@@ -1,4 +1,5 @@
 # Byte-compiled / optimized / DLL files
+# Ignore rules only affect untracked files; stop tracking a committed one with: git rm --cached <file>
 __pycache__/
 *.py[codz]
 *$py.class

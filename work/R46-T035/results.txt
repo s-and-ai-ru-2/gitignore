@@ -1,0 +1,35 @@
+Task: R46-T035 (Python.gitignore)
+Git version: git version 2.43.0
+Python version: 3.13.18
+Template: Python.gitignore
+
+Tracked vs Untracked comparison:
+  - tracked.pyc (committed before .gitignore, then modified):
+    git status: ' M tracked.pyc' (still tracked; ignore rules do not untrack committed files)
+    git check-ignore -v tracked.pyc -> exit:1 (skipped because tracked)
+    git check-ignore -v --no-index tracked.pyc -> exit:0 line:4 pattern:*.py[codz]
+
+Untracked fixture checks:
+  - __pycache__/mod.cpython-312.pyc | expected=ignored rule=__pycache__/ | actual=exit:0 line:3 pattern:__pycache__/ | untracked file inside __pycache__/
+  - untracked.pyc | expected=ignored rule=*.py[codz] | actual=exit:0 line:4 pattern:*.py[codz] | untracked .pyc file
+  - untracked.pyo | expected=ignored rule=*.py[codz] | actual=exit:0 line:4 pattern:*.py[codz] | untracked .pyo file
+  - untracked.pyd | expected=ignored rule=*.py[codz] | actual=exit:0 line:4 pattern:*.py[codz] | untracked .pyd file
+  - untracked.pyz | expected=ignored rule=*.py[codz] | actual=exit:0 line:4 pattern:*.py[codz] | untracked .pyz file
+  - Foo$py.class | expected=ignored rule=*$py.class | actual=exit:0 line:5 pattern:*$py.class | untracked Jython *$py.class file
+  - app.py | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching Python source file
+  - pkg/__pycache__ | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: regular file named __pycache__ (needs trailing /)
+  - test.pya | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: .pya outside [codz]
+  - Foo.class | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nonmatching: plain .class without $py
+
+git status --porcelain -uall:
+   M tracked.pyc
+  ?? .gitignore
+  ?? Foo.class
+  ?? app.py
+  ?? pkg/__pycache__
+  ?? test.pya
+
+After `git rm --cached tracked.pyc` (file kept on disk):
+  git check-ignore -v tracked.pyc -> exit:0 line:4 pattern:*.py[codz] (now ignored)
+  git status shows 'D  tracked.pyc' (staged removal) and no '?? tracked.pyc',
+  so once that removal is committed, *.py[codz] keeps the file out of the repository.
