@@ -1,0 +1,29 @@
+Task: R46-T031 (Gradle.gitignore)
+Git version: git version 2.43.0
+Python version: 3.13.18
+Template: Gradle.gitignore
+
+Checks:
+  - .gradle/caches/modules.bin | expected=ignored rule=.gradle | actual=exit:0 line:2 pattern:.gradle | root .gradle directory
+  - subproject/.gradle/task.bin | expected=ignored rule=.gradle | actual=exit:0 line:2 pattern:.gradle | nested .gradle directory
+  - gradle.properties | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: gradle.properties
+  - .gradle-wrapper/info.txt | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: .gradle-wrapper
+  - build/libs/app.jar | expected=ignored rule=**/build/ | actual=exit:0 line:3 pattern:**/build/ | root build/ directory
+  - app/build/classes/Main.class | expected=ignored rule=**/build/ | actual=exit:0 line:3 pattern:**/build/ | nested app/build/ directory
+  - docs/build | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: regular file named build (trailing slash requires directory)
+  - build-logic/conventions.gradle | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | near-miss: build-logic/ directory
+  - src/main/java/build/ | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | negated build/ dir under src/ (!**/src/**/build/ overrides **/build/)
+  - src/main/java/build/Helper.java | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | source file inside negated src/**/build/
+  - module/src/test/java/build/TestHelper.java | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | nested module source file under src/**/build/
+  - src/build/Generated.java | expected=not-ignored rule=none | actual=exit:1 line:- pattern:none | build/ directly under src/ (/**/ also matches zero directories)
+  - lib/src-gen/build/out.bin | expected=ignored rule=**/build/ | actual=exit:0 line:3 pattern:**/build/ | near-miss for the negation: src-gen is not src, so build/ stays ignored
+
+git status --porcelain -uall:
+  ?? .gitignore
+  ?? .gradle-wrapper/info.txt
+  ?? build-logic/conventions.gradle
+  ?? docs/build
+  ?? gradle.properties
+  ?? module/src/test/java/build/TestHelper.java
+  ?? src/build/Generated.java
+  ?? src/main/java/build/Helper.java
