@@ -1,7 +1,8 @@
 # For PCBs designed using KiCad: https://www.kicad.org/
 # Format documentation: https://kicad.org/help/file-formats/
 
-# Temporary files
+# Temporary files created by KiCad backup and autosave operations.
+# Numbered backups and backup/bck variants are build-tool artifacts, not sources.
 *.000
 *.bak
 *.bck
