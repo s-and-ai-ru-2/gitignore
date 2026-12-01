@@ -1,3 +1,4 @@
+# Compiled Java bytecode (source .java and .gwt.xml files remain tracked)
 *.class
 
 # Package Files #
