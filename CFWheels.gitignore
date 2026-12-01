@@ -1,10 +1,10 @@
-# unpacked plugin folders
+# unpacked plugin folders (root-anchored; leaves packaged files or app code tracked)
 plugins/**/*
 
 # files directory where uploads go
 files
 
-# DBMigrate plugin: generated SQL
+# DBMigrate plugin: generated SQL (root-anchored; keeps db/migrate/ sources tracked)
 db/sql
 
 # AssetBundler plugin: generated bundles
