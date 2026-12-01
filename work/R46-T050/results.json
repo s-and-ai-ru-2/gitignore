@@ -1,0 +1,242 @@
+{
+  "task": "R46-T050",
+  "template": "Leiningen.gitignore",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "total_cases": 17,
+  "passed_cases": 17,
+  "failed_cases": 0,
+  "tracked_file_behavior": {
+    "tracked_file": "tracked/pom.xml",
+    "untracked_ignored_examples": [
+      "pom.xml",
+      "pom.xml.asc",
+      "dist/my-app-0.1.0-standalone.jar"
+    ],
+    "git_status_porcelain_lines": [
+      " M tracked/pom.xml",
+      "?? README.md",
+      "?? dist/",
+      "?? docs/",
+      "?? pom.xml.asc.sha256",
+      "?? pom.xml.template",
+      "?? project.clj",
+      "?? resources/",
+      "?? signing/",
+      "?? src/",
+      "?? test/"
+    ],
+    "tracked_modification_reported": true,
+    "untracked_ignored_files_hidden": true,
+    "passed": true
+  },
+  "results": [
+    {
+      "name": "pom_root",
+      "rel_path": "pom.xml",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "pom.xml",
+      "actual_pattern": "pom.xml",
+      "actual_line_num": 2,
+      "actual_rule_line": ".gitignore:2:pom.xml\tpom.xml",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "pom_subproject",
+      "rel_path": "modules/sublib/pom.xml",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "pom.xml",
+      "actual_pattern": "pom.xml",
+      "actual_line_num": 2,
+      "actual_rule_line": ".gitignore:2:pom.xml\tmodules/sublib/pom.xml",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "pom_nonmatch_template",
+      "rel_path": "pom.xml.template",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "pom_nonmatch_docs",
+      "rel_path": "docs/pom.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "pom_asc_root",
+      "rel_path": "pom.xml.asc",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "pom.xml.asc",
+      "actual_pattern": "pom.xml.asc",
+      "actual_line_num": 3,
+      "actual_rule_line": ".gitignore:3:pom.xml.asc\tpom.xml.asc",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "pom_asc_subproject",
+      "rel_path": "modules/sublib/pom.xml.asc",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "pom.xml.asc",
+      "actual_pattern": "pom.xml.asc",
+      "actual_line_num": 3,
+      "actual_rule_line": ".gitignore:3:pom.xml.asc\tmodules/sublib/pom.xml.asc",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "pom_asc_nonmatch_sha",
+      "rel_path": "pom.xml.asc.sha256",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "pom_asc_nonmatch_other_asc",
+      "rel_path": "signing/release.asc",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "jar_root",
+      "rel_path": "my-app-0.1.0.jar",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.jar",
+      "actual_pattern": "*.jar",
+      "actual_line_num": 4,
+      "actual_rule_line": ".gitignore:4:*.jar\tmy-app-0.1.0.jar",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "jar_dist_uberjar",
+      "rel_path": "dist/my-app-0.1.0-standalone.jar",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.jar",
+      "actual_pattern": "*.jar",
+      "actual_line_num": 4,
+      "actual_rule_line": ".gitignore:4:*.jar\tdist/my-app-0.1.0-standalone.jar",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "jar_nonmatch_sha1",
+      "rel_path": "dist/my-app-0.1.0.jar.sha1",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "jar_nonmatch_notes",
+      "rel_path": "docs/jar_notes.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_project_clj",
+      "rel_path": "project.clj",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_core_clj",
+      "rel_path": "src/my_app/core.clj",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_test_clj",
+      "rel_path": "test/my_app/core_test.clj",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_resources_edn",
+      "rel_path": "resources/config.edn",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_readme",
+      "rel_path": "README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_line_num": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}
