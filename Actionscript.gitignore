@@ -1,4 +1,8 @@
 # Build and Release Folders
+# Trailing `/` restricts matching to directories. `[Oo]bj/` and `[Bb]in/`
+# handle capitalized output folders on case-sensitive filesystems
+# (`core.ignorecase=false`), whereas `bin-debug/` and `bin-release/` match
+# exact lowercase unless `core.ignorecase=true`.
 bin-debug/
 bin-release/
 [Oo]bj/
