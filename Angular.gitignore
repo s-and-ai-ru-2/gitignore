@@ -1,4 +1,6 @@
 # Angular specific
+# Leading and trailing slashes anchor these rules to the repo root and match directories only;
+# regular files with the same names (or nested dirs like packages/app/dist/) stay visible.
 /dist/
 /out-tsc/
 /tmp/

@@ -1,0 +1,19 @@
+Task: R46-T044 — Angular.gitignore (directory vs file matching in separate repos)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.15.2
+
+Repo [directories_and_nested]:
+  PASS | dist/main.js                 | expected: ignored by /dist/      | actual: ignored by line 4 (/dist/) | root dist/ directory ignored
+  PASS | out-tsc/app.js               | expected: ignored by /out-tsc/   | actual: ignored by line 5 (/out-tsc/) | root out-tsc/ directory ignored
+  PASS | tmp/cache.txt                | expected: ignored by /tmp/       | actual: ignored by line 6 (/tmp/) | root tmp/ directory ignored
+  PASS | packages/app/dist/main.js    | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | nested dist/ stays visible (leading / anchors /dist/)
+  PASS | packages/app/out-tsc/app.js  | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | nested out-tsc/ stays visible (leading / anchors /out-tsc/)
+  PASS | packages/app/tmp/cache.txt   | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | nested tmp/ stays visible (leading / anchors /tmp/)
+  PASS | dist-backup/main.js          | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | near-miss dir dist-backup/ stays visible
+
+Repo [files_same_basename]:
+  PASS | dist                         | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | regular file named dist stays visible (trailing / requires a directory)
+  PASS | out-tsc                      | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | regular file named out-tsc stays visible (trailing / requires a directory)
+  PASS | tmp                          | expected: not ignored            | actual: not ignored (exit 1, visible in git status) | regular file named tmp stays visible (trailing / requires a directory)
+
+Summary: 10 checks passed across separate directory and file repos.
