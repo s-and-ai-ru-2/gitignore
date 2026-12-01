@@ -1,0 +1,24 @@
+Task: R46-T047 (Global/PuTTY.gitignore)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+
+Case results:
+  [PASS] ppk_root path='id_ed25519.ppk' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.ppk' actual_pattern='*.ppk' rule='.gitignore:3:*.ppk\tid_ed25519.ppk'
+  [PASS] ppk_nested_dir path='keys/deploy.ppk' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.ppk' actual_pattern='*.ppk' rule='.gitignore:3:*.ppk\tkeys/deploy.ppk'
+  [PASS] ppk_space_path path='ssh keys/my server key.ppk' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.ppk' actual_pattern='*.ppk' rule='.gitignore:3:*.ppk\tssh keys/my server key.ppk'
+  [PASS] nonmatch_public_key path='id_ed25519.pub' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_ppk_pub_extension path='id_ed25519.ppk.pub' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_ppk_backup_extension path='keys/deploy.ppk.bak' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_similar_prefix path='ppk_notes.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_dir_named_ppk path='ppk_dir/readme.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_legit_source path='src/main.c' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] nonmatch_legit_config path='ssh_config' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+
+Tracked-file behavior (git status --porcelain):
+  tracked_file: tracked/example.ppk
+  untracked_ignored_file: untracked/secret.ppk
+  status_lines: [' M tracked/example.ppk', '?? id_ed25519.ppk.pub', '?? id_ed25519.pub', '?? keys/', '?? ppk_dir/', '?? ppk_notes.txt', '?? src/', '?? ssh_config']
+  passed: True
+
+Overall: PASS (10/10 check-ignore cases + tracked check)

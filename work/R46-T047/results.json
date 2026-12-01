@@ -1,0 +1,141 @@
+{
+  "task": "R46-T047",
+  "template": "Global/PuTTY.gitignore",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "tracked_file_behavior": {
+    "tracked_file": "tracked/example.ppk",
+    "untracked_ignored_file": "untracked/secret.ppk",
+    "git_status_porcelain_lines": [
+      " M tracked/example.ppk",
+      "?? id_ed25519.ppk.pub",
+      "?? id_ed25519.pub",
+      "?? keys/",
+      "?? ppk_dir/",
+      "?? ppk_notes.txt",
+      "?? src/",
+      "?? ssh_config"
+    ],
+    "tracked_modification_reported": true,
+    "untracked_ignored_file_hidden": true,
+    "passed": true
+  },
+  "results": [
+    {
+      "name": "ppk_root",
+      "rel_path": "id_ed25519.ppk",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.ppk",
+      "actual_pattern": "*.ppk",
+      "actual_rule_line": ".gitignore:3:*.ppk\tid_ed25519.ppk",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "ppk_nested_dir",
+      "rel_path": "keys/deploy.ppk",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.ppk",
+      "actual_pattern": "*.ppk",
+      "actual_rule_line": ".gitignore:3:*.ppk\tkeys/deploy.ppk",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "ppk_space_path",
+      "rel_path": "ssh keys/my server key.ppk",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.ppk",
+      "actual_pattern": "*.ppk",
+      "actual_rule_line": ".gitignore:3:*.ppk\tssh keys/my server key.ppk",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_public_key",
+      "rel_path": "id_ed25519.pub",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_ppk_pub_extension",
+      "rel_path": "id_ed25519.ppk.pub",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_ppk_backup_extension",
+      "rel_path": "keys/deploy.ppk.bak",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_similar_prefix",
+      "rel_path": "ppk_notes.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_dir_named_ppk",
+      "rel_path": "ppk_dir/readme.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_legit_source",
+      "rel_path": "src/main.c",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "nonmatch_legit_config",
+      "rel_path": "ssh_config",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}
