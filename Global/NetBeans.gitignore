@@ -1,3 +1,6 @@
+# Generated NetBeans per-user and build scripts at any project depth;
+# scoped to `nbproject/` so shared project configs (`nbproject/project.xml`)
+# and unrelated `private/` or `Makefile-*.mk` files remain tracked.
 **/nbproject/private/
 **/nbproject/Makefile-*.mk
 **/nbproject/Package-*.bash
