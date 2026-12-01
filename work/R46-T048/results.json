@@ -1,0 +1,212 @@
+{
+  "task": "R46-T048",
+  "template": "Global/KDevelop4.gitignore",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "total_cases": 16,
+  "passed_cases": 16,
+  "failed_cases": 0,
+  "tracked_file_behavior": {
+    "tracked_file": "tracked/project.kdev4",
+    "untracked_ignored_files": [
+      "untracked/project.kdev4",
+      "untracked/.kdev4/include_paths"
+    ],
+    "git_status_porcelain_lines": [
+      " M tracked/project.kdev4",
+      "?? .kdev4_backup/",
+      "?? CMakeLists.txt",
+      "?? README.md",
+      "?? include/",
+      "?? kdev4/",
+      "?? kdev4_dir/",
+      "?? kdev4_notes.txt",
+      "?? project.kdev4.bak",
+      "?? src/"
+    ],
+    "tracked_modification_reported": true,
+    "untracked_ignored_files_hidden": true,
+    "passed": true
+  },
+  "results": [
+    {
+      "name": "kdev4_file_root",
+      "rel_path": "project.kdev4",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.kdev4",
+      "actual_pattern": "*.kdev4",
+      "actual_rule_line": ".gitignore:3:*.kdev4\tproject.kdev4",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_file_nested",
+      "rel_path": "subproject/app.kdev4",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.kdev4",
+      "actual_pattern": "*.kdev4",
+      "actual_rule_line": ".gitignore:3:*.kdev4\tsubproject/app.kdev4",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_file_space_dir",
+      "rel_path": "my workspace/app.kdev4",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.kdev4",
+      "actual_pattern": "*.kdev4",
+      "actual_rule_line": ".gitignore:3:*.kdev4\tmy workspace/app.kdev4",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_nonmatch_backup_suffix",
+      "rel_path": "project.kdev4.bak",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "kdev4_nonmatch_prefix",
+      "rel_path": "kdev4_notes.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "kdev4_nonmatch_plain_dir",
+      "rel_path": "kdev4/README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dir_child_root",
+      "rel_path": ".kdev4/include_paths",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": ".kdev4/",
+      "actual_pattern": ".kdev4/",
+      "actual_rule_line": ".gitignore:4:.kdev4/\t.kdev4/include_paths",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dir_child_nested",
+      "rel_path": "subproject/.kdev4/session.lock",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": ".kdev4/",
+      "actual_pattern": ".kdev4/",
+      "actual_rule_line": ".gitignore:4:.kdev4/\tsubproject/.kdev4/session.lock",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dir_child_space_dir",
+      "rel_path": "my workspace/.kdev4/defines.txt",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": ".kdev4/",
+      "actual_pattern": ".kdev4/",
+      "actual_rule_line": ".gitignore:4:.kdev4/\tmy workspace/.kdev4/defines.txt",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dotfile_matches_glob",
+      "rel_path": "plain_file_case/.kdev4",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.kdev4",
+      "actual_pattern": "*.kdev4",
+      "actual_rule_line": ".gitignore:3:*.kdev4\tplain_file_case/.kdev4",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dir_nonmatch_similar_dir",
+      "rel_path": ".kdev4_backup/notes.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "kdev4_dir_nonmatch_no_dot_dir",
+      "rel_path": "kdev4_dir/README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_cmakelists",
+      "rel_path": "CMakeLists.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_cpp_source",
+      "rel_path": "src/main.cpp",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_header",
+      "rel_path": "include/app.h",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_readme",
+      "rel_path": "README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}

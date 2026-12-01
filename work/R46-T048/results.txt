@@ -1,0 +1,30 @@
+Task: R46-T048 (Global/KDevelop4.gitignore)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+
+Case results:
+  [PASS] kdev4_file_root path='project.kdev4' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.kdev4' actual_pattern='*.kdev4' rule='.gitignore:3:*.kdev4\tproject.kdev4'
+  [PASS] kdev4_file_nested path='subproject/app.kdev4' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.kdev4' actual_pattern='*.kdev4' rule='.gitignore:3:*.kdev4\tsubproject/app.kdev4'
+  [PASS] kdev4_file_space_dir path='my workspace/app.kdev4' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.kdev4' actual_pattern='*.kdev4' rule='.gitignore:3:*.kdev4\tmy workspace/app.kdev4'
+  [PASS] kdev4_nonmatch_backup_suffix path='project.kdev4.bak' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] kdev4_nonmatch_prefix path='kdev4_notes.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] kdev4_nonmatch_plain_dir path='kdev4/README.md' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] kdev4_dir_child_root path='.kdev4/include_paths' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.kdev4/' actual_pattern='.kdev4/' rule='.gitignore:4:.kdev4/\t.kdev4/include_paths'
+  [PASS] kdev4_dir_child_nested path='subproject/.kdev4/session.lock' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.kdev4/' actual_pattern='.kdev4/' rule='.gitignore:4:.kdev4/\tsubproject/.kdev4/session.lock'
+  [PASS] kdev4_dir_child_space_dir path='my workspace/.kdev4/defines.txt' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.kdev4/' actual_pattern='.kdev4/' rule='.gitignore:4:.kdev4/\tmy workspace/.kdev4/defines.txt'
+  [PASS] kdev4_dotfile_matches_glob path='plain_file_case/.kdev4' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.kdev4' actual_pattern='*.kdev4' rule='.gitignore:3:*.kdev4\tplain_file_case/.kdev4'
+  [PASS] kdev4_dir_nonmatch_similar_dir path='.kdev4_backup/notes.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] kdev4_dir_nonmatch_no_dot_dir path='kdev4_dir/README.md' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_cmakelists path='CMakeLists.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_cpp_source path='src/main.cpp' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_header path='include/app.h' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_readme path='README.md' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+
+Tracked-file behavior (git status --porcelain):
+  tracked_file: tracked/project.kdev4
+  untracked_ignored_files: ['untracked/project.kdev4', 'untracked/.kdev4/include_paths']
+  status_lines: [' M tracked/project.kdev4', '?? .kdev4_backup/', '?? CMakeLists.txt', '?? README.md', '?? include/', '?? kdev4/', '?? kdev4_dir/', '?? kdev4_notes.txt', '?? project.kdev4.bak', '?? src/']
+  passed: True
+
+Overall: PASS (16/16 check-ignore cases + tracked check)

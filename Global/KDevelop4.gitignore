@@ -1,2 +1,4 @@
+# KDevelop 4 project files and local project metadata directories
+# https://www.kdevelop.org/
 *.kdev4
 .kdev4/
