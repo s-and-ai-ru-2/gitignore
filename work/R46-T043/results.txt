@@ -1,0 +1,31 @@
+Task: R46-T043 — Global/Tags.gitignore (negation precedence and last-match order)
+Git: git version 2.54.0 (Apple Git-157) (core.ignorecase=false in temp repos for deterministic case matching)
+Python: 3.15.2
+
+Scenario [real_template]:
+  PASS | src/TAGS       | status: ignored | deciding rule: line 4 (TAGS)            | regular file ignored by TAGS (not re-included by !TAGS/)
+  PASS | .TAGS          | status: ignored | deciding rule: line 5 (.TAGS)           | regular file ignored by .TAGS
+  PASS | TAGS           | status: visible | deciding rule: line 6 (!TAGS/)          | directory re-included by !TAGS/ after TAGS
+  PASS | TAGS/keep.txt  | status: visible | deciding rule: no rule match (exit 1)   | file inside TAGS/ stays visible in git status
+  PASS | TAGS_local     | status: visible | deciding rule: no rule match (exit 1)   | near-miss filename does not match TAGS
+  PASS | .TAGS.bak      | status: visible | deciding rule: no rule match (exit 1)   | near-miss filename does not match .TAGS
+
+Scenario [temp_local_negation_after]:
+  PASS | src/TAGS       | status: ignored | deciding rule: line 1 (TAGS)            | regular file still ignored by TAGS
+  PASS | .TAGS          | status: ignored | deciding rule: line 2 (.TAGS)           | regular file ignored by .TAGS
+  PASS | TAGS           | status: visible | deciding rule: line 3 (!TAGS/)          | directory re-included by !TAGS/ (last match)
+  PASS | TAGS/keep.txt  | status: visible | deciding rule: no rule match (exit 1)   | file inside TAGS/ stays visible
+  PASS | docs/TAGS      | status: visible | deciding rule: line 4 (!docs/TAGS)      | local negation after TAGS re-includes docs/TAGS
+  PASS | TAGS_local     | status: visible | deciding rule: no rule match (exit 1)   | near-miss stays visible
+  PASS | .TAGS.bak      | status: visible | deciding rule: no rule match (exit 1)   | near-miss stays visible
+
+Scenario [temp_local_negation_before]:
+  PASS | src/TAGS       | status: ignored | deciding rule: line 3 (TAGS)            | regular file ignored by TAGS
+  PASS | .TAGS          | status: ignored | deciding rule: line 4 (.TAGS)           | regular file ignored by .TAGS
+  PASS | TAGS           | status: ignored | deciding rule: line 3 (TAGS)            | TAGS comes after !TAGS/, so TAGS wins (last match)
+  PASS | TAGS/keep.txt  | status: ignored | deciding rule: line 3 (TAGS)            | file inside TAGS/ is ignored when TAGS wins
+  PASS | docs/TAGS      | status: ignored | deciding rule: line 3 (TAGS)            | TAGS comes after !docs/TAGS, so docs/TAGS is ignored
+  PASS | TAGS_local     | status: visible | deciding rule: no rule match (exit 1)   | near-miss stays visible
+  PASS | .TAGS.bak      | status: visible | deciding rule: no rule match (exit 1)   | near-miss stays visible
+
+Summary: 20 assertions passed across the real template and both local-negation orderings.

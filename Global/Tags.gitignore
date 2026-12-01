@@ -1,4 +1,6 @@
 # Ignore tags created by etags, ctags, gtags (GNU global) and cscope
+# Last matching rule wins: !TAGS/ and !tags/ keep directories named TAGS/ or tags/ visible,
+# while regular files with those names remain ignored.
 TAGS
 .TAGS
 !TAGS/
