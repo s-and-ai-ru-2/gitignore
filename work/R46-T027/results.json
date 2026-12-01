@@ -1,0 +1,129 @@
+{
+  "task_id": "R46-T027",
+  "template": "Global/LibreOffice.gitignore",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "failed_cases": 0,
+    "tracked_source_vs_lock_passed": true
+  },
+  "results": [
+    {
+      "category": "lock-output",
+      "path": ".~lock.report.odt#",
+      "expected_ignored": true,
+      "expected_rule": ".~lock.*#",
+      "expected_line": 4,
+      "provenance_note": "LibreOffice Writer runtime lock file created when report.odt is open",
+      "actual_exit_code": 0,
+      "actual_ignored": true,
+      "actual_rule": ".~lock.*#",
+      "actual_line": 4,
+      "git_status_porcelain": "",
+      "passed": true
+    },
+    {
+      "category": "lock-output",
+      "path": "docs/.~lock.budget 2026.ods#",
+      "expected_ignored": true,
+      "expected_rule": ".~lock.*#",
+      "expected_line": 4,
+      "provenance_note": "LibreOffice Calc lock file in subdirectory with spaces in filename",
+      "actual_exit_code": 0,
+      "actual_ignored": true,
+      "actual_rule": ".~lock.*#",
+      "actual_line": 4,
+      "git_status_porcelain": "",
+      "passed": true
+    },
+    {
+      "category": "lock-output",
+      "path": "slides/.~lock.presentation.odp#",
+      "expected_ignored": true,
+      "expected_rule": ".~lock.*#",
+      "expected_line": 4,
+      "provenance_note": "LibreOffice Impress lock file created during editing session",
+      "actual_exit_code": 0,
+      "actual_ignored": true,
+      "actual_rule": ".~lock.*#",
+      "actual_line": 4,
+      "git_status_porcelain": "",
+      "passed": true
+    },
+    {
+      "category": "source-document",
+      "path": "report.odt",
+      "expected_ignored": false,
+      "expected_rule": null,
+      "expected_line": null,
+      "provenance_note": "Source Writer document must remain tracked/visible",
+      "actual_exit_code": 1,
+      "actual_ignored": false,
+      "actual_rule": null,
+      "actual_line": null,
+      "git_status_porcelain": "?? report.odt",
+      "passed": true
+    },
+    {
+      "category": "source-document",
+      "path": "docs/budget 2026.ods",
+      "expected_ignored": false,
+      "expected_rule": null,
+      "expected_line": null,
+      "provenance_note": "Source Calc spreadsheet must remain tracked/visible",
+      "actual_exit_code": 1,
+      "actual_ignored": false,
+      "actual_rule": null,
+      "actual_line": null,
+      "git_status_porcelain": "?? \"docs/budget 2026.ods\"",
+      "passed": true
+    },
+    {
+      "category": "source-document",
+      "path": "slides/presentation.odp",
+      "expected_ignored": false,
+      "expected_rule": null,
+      "expected_line": null,
+      "provenance_note": "Source Impress presentation must remain tracked/visible",
+      "actual_exit_code": 1,
+      "actual_ignored": false,
+      "actual_rule": null,
+      "actual_line": null,
+      "git_status_porcelain": "?? slides/presentation.odp",
+      "passed": true
+    },
+    {
+      "category": "nonmatching-similar",
+      "path": ".~lock.report.odt",
+      "expected_ignored": false,
+      "expected_rule": null,
+      "expected_line": null,
+      "provenance_note": "Missing trailing '#' does not match LibreOffice lock format",
+      "actual_exit_code": 1,
+      "actual_ignored": false,
+      "actual_rule": null,
+      "actual_line": null,
+      "git_status_porcelain": "?? .~lock.report.odt",
+      "passed": true
+    },
+    {
+      "category": "nonmatching-similar",
+      "path": "lock.report.odt#",
+      "expected_ignored": false,
+      "expected_rule": null,
+      "expected_line": null,
+      "provenance_note": "Missing '.~' prefix does not match LibreOffice lock format",
+      "actual_exit_code": 1,
+      "actual_ignored": false,
+      "actual_rule": null,
+      "actual_line": null,
+      "git_status_porcelain": "?? lock.report.odt#",
+      "passed": true
+    }
+  ]
+}

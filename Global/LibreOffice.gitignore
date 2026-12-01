@@ -1,2 +1,4 @@
 # LibreOffice locks
+# Created alongside an open document as `.~lock.<filename>#` (for example,
+# `.~lock.report.odt#`) while keeping the source document (`report.odt`) tracked.
 .~lock.*#
