@@ -1,3 +1,4 @@
+# Ignore untracked JBoss deployment artifacts; files already committed stay tracked until removed with git rm --cached.
 jboss/server/all/deploy/project.ext
 jboss/server/default/deploy/project.ext
 jboss/server/minimal/deploy/project.ext

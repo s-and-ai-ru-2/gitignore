@@ -1,0 +1,18 @@
+Task: R46-T045 — JBoss.gitignore (tracked-before-.gitignore vs untracked behavior)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.15.2
+
+Scenario [tracked_before_template]:
+  PASS | jboss/server/all/deploy/project.ext        | status: M (tracked) | without --no-index: exit 1 | --no-index: line 2 (jboss/server/all/deploy/project.ext)
+  PASS | jboss/server/default/deploy/project.ext    | status: M (tracked) | without --no-index: exit 1 | --no-index: line 3 (jboss/server/default/deploy/project.ext)
+  PASS | jboss/server/minimal/deploy/project.ext    | status: M (tracked) | without --no-index: exit 1 | --no-index: line 4 (jboss/server/minimal/deploy/project.ext)
+
+Scenario [untracked_and_nearmiss]:
+  PASS | jboss/server/all/deploy/project.ext        | expected: ignored by jboss/server/all/deploy/project.ext | actual: ignored by line 2 (jboss/server/all/deploy/project.ext) | untracked matching file under all/deploy/
+  PASS | jboss/server/default/deploy/project.ext    | expected: ignored by jboss/server/default/deploy/project.ext | actual: ignored by line 3 (jboss/server/default/deploy/project.ext) | untracked matching file under default/deploy/
+  PASS | jboss/server/minimal/deploy/project.ext    | expected: ignored by jboss/server/minimal/deploy/project.ext | actual: ignored by line 4 (jboss/server/minimal/deploy/project.ext) | untracked matching file under minimal/deploy/
+  PASS | jboss/server/all/deploy/app.war            | expected: not ignored                              | actual: not ignored (exit 1, visible in git status) | near-miss: different filename (app.war != project.ext)
+  PASS | jboss/server/custom/deploy/project.ext     | expected: not ignored                              | actual: not ignored (exit 1, visible in git status) | near-miss: profile 'custom' does not match all/default/minimal
+  PASS | jboss/server/minimal/deploy/project.ext.bak | expected: not ignored                              | actual: not ignored (exit 1, visible in git status) | near-miss: extra .bak extension does not match project.ext
+
+Summary: 9 checks passed; committed files stay tracked even after applying JBoss.gitignore.
