@@ -1,0 +1,242 @@
+{
+  "task": "R46-T049",
+  "template": "SSDT-sqlproj.gitignore",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "total_cases": 16,
+  "passed_cases": 16,
+  "failed_cases": 0,
+  "tracked_file_behavior": {
+    "tracked_file": "tracked/MyDatabase.dacpac",
+    "untracked_ignored_files": [
+      "untracked/MyDatabase.dacpac",
+      "untracked/bin/Debug/out.dll"
+    ],
+    "git_status_porcelain_lines": [
+      " M tracked/MyDatabase.dacpac",
+      "?? MyDatabase.dacpac.manifest",
+      "?? MyDatabase/",
+      "?? README.md",
+      "?? bin_scripts/",
+      "?? dacpac_notes.txt",
+      "?? obj_templates/",
+      "?? src/"
+    ],
+    "tracked_modification_reported": true,
+    "untracked_ignored_files_hidden": true,
+    "passed": true
+  },
+  "width_comparisons": [
+    {
+      "variant": "broader (bin without trailing slash)",
+      "demonstrates": "False positive: regular file 'src/bin' is ignored by 'bin', whereas 'bin/' only matches directories.",
+      "result": {
+        "name": "broader_false_positive_file",
+        "rel_path": "src/bin",
+        "expected_ignored": true,
+        "actual_ignored": true,
+        "expected_pattern": "bin",
+        "actual_pattern": "bin",
+        "actual_rule_line": ".gitignore:1:bin\tsrc/bin",
+        "exit_code": 0,
+        "passed": true
+      }
+    },
+    {
+      "variant": "narrower (/bin/ root-anchored)",
+      "demonstrates": "False negative: nested project output 'MyDatabase/bin/Release/MyDatabase.dll' is NOT ignored by '/bin/', whereas 'bin/' ignores it.",
+      "result": {
+        "name": "narrower_false_negative_nested",
+        "rel_path": "MyDatabase/bin/Release/MyDatabase.dll",
+        "expected_ignored": false,
+        "actual_ignored": false,
+        "expected_pattern": null,
+        "actual_pattern": null,
+        "actual_rule_line": "",
+        "exit_code": 1,
+        "passed": true
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "bin_root_dir",
+      "rel_path": "bin/Debug/MyDatabase.dll",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "bin/",
+      "actual_pattern": "bin/",
+      "actual_rule_line": ".gitignore:8:bin/\tbin/Debug/MyDatabase.dll",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "bin_nested_dir",
+      "rel_path": "MyDatabase/bin/Release/MyDatabase.dll",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "bin/",
+      "actual_pattern": "bin/",
+      "actual_rule_line": ".gitignore:8:bin/\tMyDatabase/bin/Release/MyDatabase.dll",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "bin_nonmatch_regular_file",
+      "rel_path": "src/bin",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "bin_nonmatch_similar_dir",
+      "rel_path": "bin_scripts/deploy.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "obj_root_dir",
+      "rel_path": "obj/Debug/MyDatabase.csproj.FileListAbsolute.txt",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "obj/",
+      "actual_pattern": "obj/",
+      "actual_rule_line": ".gitignore:9:obj/\tobj/Debug/MyDatabase.csproj.FileListAbsolute.txt",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "obj_nested_dir",
+      "rel_path": "MyDatabase/obj/Debug/Model.xml",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "obj/",
+      "actual_pattern": "obj/",
+      "actual_rule_line": ".gitignore:9:obj/\tMyDatabase/obj/Debug/Model.xml",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "obj_nonmatch_regular_file",
+      "rel_path": "src/obj",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "obj_nonmatch_similar_dir",
+      "rel_path": "obj_templates/table.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "dacpac_root",
+      "rel_path": "MyDatabase.dacpac",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.dacpac",
+      "actual_pattern": "*.dacpac",
+      "actual_rule_line": ".gitignore:12:*.dacpac\tMyDatabase.dacpac",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "dacpac_nested",
+      "rel_path": "artifacts/MyDatabase.dacpac",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "expected_pattern": "*.dacpac",
+      "actual_pattern": "*.dacpac",
+      "actual_rule_line": ".gitignore:12:*.dacpac\tartifacts/MyDatabase.dacpac",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "dacpac_nonmatch_suffix",
+      "rel_path": "MyDatabase.dacpac.manifest",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "dacpac_nonmatch_similar",
+      "rel_path": "dacpac_notes.txt",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_sqlproj",
+      "rel_path": "MyDatabase/MyDatabase.sqlproj",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_sql_table",
+      "rel_path": "MyDatabase/dbo/Tables/Users.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_sql_script",
+      "rel_path": "MyDatabase/Scripts/PostDeployment.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "legit_readme",
+      "rel_path": "README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "expected_pattern": null,
+      "actual_pattern": null,
+      "actual_rule_line": "",
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}

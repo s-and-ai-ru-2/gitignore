@@ -1,0 +1,34 @@
+Task: R46-T049 (SSDT-sqlproj.gitignore)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+
+Template case results:
+  [PASS] bin_root_dir path='bin/Debug/MyDatabase.dll' expected_ignored=True actual_ignored=True exit=0 expected_pattern='bin/' actual_pattern='bin/' rule='.gitignore:8:bin/\tbin/Debug/MyDatabase.dll'
+  [PASS] bin_nested_dir path='MyDatabase/bin/Release/MyDatabase.dll' expected_ignored=True actual_ignored=True exit=0 expected_pattern='bin/' actual_pattern='bin/' rule='.gitignore:8:bin/\tMyDatabase/bin/Release/MyDatabase.dll'
+  [PASS] bin_nonmatch_regular_file path='src/bin' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] bin_nonmatch_similar_dir path='bin_scripts/deploy.sql' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] obj_root_dir path='obj/Debug/MyDatabase.csproj.FileListAbsolute.txt' expected_ignored=True actual_ignored=True exit=0 expected_pattern='obj/' actual_pattern='obj/' rule='.gitignore:9:obj/\tobj/Debug/MyDatabase.csproj.FileListAbsolute.txt'
+  [PASS] obj_nested_dir path='MyDatabase/obj/Debug/Model.xml' expected_ignored=True actual_ignored=True exit=0 expected_pattern='obj/' actual_pattern='obj/' rule='.gitignore:9:obj/\tMyDatabase/obj/Debug/Model.xml'
+  [PASS] obj_nonmatch_regular_file path='src/obj' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] obj_nonmatch_similar_dir path='obj_templates/table.sql' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] dacpac_root path='MyDatabase.dacpac' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.dacpac' actual_pattern='*.dacpac' rule='.gitignore:12:*.dacpac\tMyDatabase.dacpac'
+  [PASS] dacpac_nested path='artifacts/MyDatabase.dacpac' expected_ignored=True actual_ignored=True exit=0 expected_pattern='*.dacpac' actual_pattern='*.dacpac' rule='.gitignore:12:*.dacpac\tartifacts/MyDatabase.dacpac'
+  [PASS] dacpac_nonmatch_suffix path='MyDatabase.dacpac.manifest' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] dacpac_nonmatch_similar path='dacpac_notes.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_sqlproj path='MyDatabase/MyDatabase.sqlproj' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_sql_table path='MyDatabase/dbo/Tables/Users.sql' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_sql_script path='MyDatabase/Scripts/PostDeployment.sql' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_readme path='README.md' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+
+Rule-width comparisons (broader vs narrower temporary alternatives):
+  [PASS] broader (bin without trailing slash): False positive: regular file 'src/bin' is ignored by 'bin', whereas 'bin/' only matches directories. (path='src/bin', ignored=True, exit=0, rule='.gitignore:1:bin\tsrc/bin')
+  [PASS] narrower (/bin/ root-anchored): False negative: nested project output 'MyDatabase/bin/Release/MyDatabase.dll' is NOT ignored by '/bin/', whereas 'bin/' ignores it. (path='MyDatabase/bin/Release/MyDatabase.dll', ignored=False, exit=1, rule='')
+
+Tracked-file behavior (git status --porcelain):
+  tracked_file: tracked/MyDatabase.dacpac
+  untracked_ignored_files: ['untracked/MyDatabase.dacpac', 'untracked/bin/Debug/out.dll']
+  status_lines: [' M tracked/MyDatabase.dacpac', '?? MyDatabase.dacpac.manifest', '?? MyDatabase/', '?? README.md', '?? bin_scripts/', '?? dacpac_notes.txt', '?? obj_templates/', '?? src/']
+  passed: True
+
+Overall: PASS (16/16 template cases + 2 width comparisons + tracked check)

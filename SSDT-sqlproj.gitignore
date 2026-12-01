@@ -3,6 +3,8 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/SSDT-sqlproj.gitignore
 # Build output
+# Trailing '/' restricts matching to directories (avoiding files named bin/obj),
+# while staying unanchored so nested project build folders are still ignored.
 bin/
 obj/
 
