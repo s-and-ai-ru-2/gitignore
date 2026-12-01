@@ -1,4 +1,5 @@
 # Calabash / Cucumber
+# Trailing slashes match directories only (at any depth), not files or near-miss names.
 rerun/
 reports/
 screenshots/

@@ -1,0 +1,25 @@
+Task: R46-T041 — Global/Calabash.gitignore (positive and negative fixtures)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.15.2
+
+Scenario [dirs_and_nearmiss]:
+  PASS | rerun/failed_scenarios.txt     | expected: ignored by rerun/          | actual: ignored by line 3 (rerun/) | root rerun/ directory
+  PASS | features/rerun/retry.log       | expected: ignored by rerun/          | actual: ignored by line 3 (rerun/) | nested rerun/ directory (unanchored rule)
+  PASS | reruns/out.txt                 | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | near-miss dir reruns/ does not match rerun/
+  PASS | rerun.txt                      | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | near-miss filename rerun.txt does not match rerun/
+  PASS | reports/cucumber.html          | expected: ignored by reports/        | actual: ignored by line 4 (reports/) | root reports/ directory
+  PASS | mobile/reports/junit.xml       | expected: ignored by reports/        | actual: ignored by line 4 (reports/) | nested reports/ directory (unanchored rule)
+  PASS | report/summary.html            | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | singular report/ does not match reports/
+  PASS | reports.json                   | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | near-miss filename reports.json does not match reports/
+  PASS | screenshots/login_screen.png   | expected: ignored by screenshots/    | actual: ignored by line 5 (screenshots/) | root screenshots/ directory
+  PASS | ios/screenshots/checkout.png   | expected: ignored by screenshots/    | actual: ignored by line 5 (screenshots/) | nested screenshots/ directory
+  PASS | screenshot/capture.txt         | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | singular screenshot/ does not match screenshots/
+  PASS | screenshots_backup/old.png     | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | near-miss dir screenshots_backup/ stays visible
+
+Scenario [files_same_name]:
+  PASS | rerun                          | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | regular file named rerun (trailing / requires a directory)
+  PASS | reports                        | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | regular file named reports (trailing / requires a directory)
+  PASS | screenshots                    | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | regular file named screenshots (trailing / requires a directory)
+  PASS | docs/reports                   | expected: not ignored                | actual: not ignored (exit 1, visible in git status) | nested regular file named reports stays visible
+
+Summary: 16/16 fixtures passed; git status matched in every scenario.
