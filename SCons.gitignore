@@ -1,4 +1,6 @@
 # for projects that use SCons for building: https://www.scons.org/
+# Unanchored rules match at any directory depth (including paths with spaces);
+# case-variant matching depends on Git's core.ignorecase setting.
 .sconsign.dblite
 
 # When configure fails, SCons outputs these

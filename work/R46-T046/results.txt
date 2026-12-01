@@ -1,0 +1,37 @@
+Task: R46-T046 (SCons.gitignore)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+Filesystem: Case-insensitive (e.g. APFS/HFS+/NTFS): creating 'fs_case_probe.txt' makes 'FS_CASE_PROBE.TXT' resolve to the same entry.
+git init default core.ignorecase: true
+
+Case results:
+  [PASS] sconsign_root (ignorecase=False) path='.sconsign.dblite' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconsign.dblite' actual_pattern='.sconsign.dblite' rule='.gitignore:4:.sconsign.dblite\t.sconsign.dblite'
+  [PASS] sconsign_space_dir (ignorecase=False) path='my build dir/.sconsign.dblite' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconsign.dblite' actual_pattern='.sconsign.dblite' rule='.gitignore:4:.sconsign.dblite\tmy build dir/.sconsign.dblite'
+  [PASS] sconsign_nonmatch_no_dot (ignorecase=False) path='my build dir/sconsign.dblite' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] sconsign_nonmatch_suffix (ignorecase=False) path='.sconsign.dblite.bak' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] sconsign_upper_ignorecase_false (ignorecase=False) path='case_false/.SCONSIGN.DBLITE' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] config_log_root (ignorecase=False) path='config.log' expected_ignored=True actual_ignored=True exit=0 expected_pattern='config.log' actual_pattern='config.log' rule='.gitignore:7:config.log\tconfig.log'
+  [PASS] config_log_space_dir (ignorecase=False) path='sub dir with spaces/config.log' expected_ignored=True actual_ignored=True exit=0 expected_pattern='config.log' actual_pattern='config.log' rule='.gitignore:7:config.log\tsub dir with spaces/config.log'
+  [PASS] config_log_nonmatch_suffix (ignorecase=False) path='sub dir with spaces/config.log.bak' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] config_log_nonmatch_config_py (ignorecase=False) path='sub dir with spaces/config.py' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] config_log_upper_ignorecase_false (ignorecase=False) path='case_false/Config.log' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] sconf_temp_dir_child (ignorecase=False) path='.sconf_temp/conftest_0.c' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconf_temp' actual_pattern='.sconf_temp' rule='.gitignore:8:.sconf_temp\t.sconf_temp/conftest_0.c'
+  [PASS] sconf_temp_space_dir_child (ignorecase=False) path='build with spaces/.sconf_temp/test file.c' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconf_temp' actual_pattern='.sconf_temp' rule='.gitignore:8:.sconf_temp\tbuild with spaces/.sconf_temp/test file.c'
+  [PASS] sconf_temp_nonmatch_similar_name (ignorecase=False) path='build with spaces/.sconf_temp_notes.txt' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] sconf_temp_upper_ignorecase_false (ignorecase=False) path='case_false/.SCONF_TEMP/conftest_0.c' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_sconstruct (ignorecase=False) path='SConstruct' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_sconscript (ignorecase=False) path='sub dir with spaces/SConscript' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] legit_c_source (ignorecase=False) path='src/main.c' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+  [PASS] sconsign_upper_ignorecase_true (ignorecase=True) path='case_true/.SCONSIGN.DBLITE' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconsign.dblite' actual_pattern='.sconsign.dblite' rule='.gitignore:4:.sconsign.dblite\tcase_true/.SCONSIGN.DBLITE'
+  [PASS] config_log_upper_ignorecase_true (ignorecase=True) path='case_true/Config.log' expected_ignored=True actual_ignored=True exit=0 expected_pattern='config.log' actual_pattern='config.log' rule='.gitignore:7:config.log\tcase_true/Config.log'
+  [PASS] sconf_temp_upper_ignorecase_true (ignorecase=True) path='case_true/.SCONF_TEMP/conftest_0.c' expected_ignored=True actual_ignored=True exit=0 expected_pattern='.sconf_temp' actual_pattern='.sconf_temp' rule='.gitignore:8:.sconf_temp\tcase_true/.SCONF_TEMP/conftest_0.c'
+  [PASS] legit_sconstruct_ignorecase_true (ignorecase=True) path='case_true/SConstruct' expected_ignored=False actual_ignored=False exit=1 expected_pattern=None actual_pattern=None rule=''
+
+Tracked-file behavior (git status --porcelain):
+  tracked_file: tracked dir/config.log
+  untracked_ignored_file: untracked dir/config.log
+  status_lines: [' M "tracked dir/config.log"', '?? .sconsign.dblite.bak', '?? SConstruct', '?? "build with spaces/"', '?? case_false/', '?? case_true/', '?? "my build dir/"', '?? src/', '?? "sub dir with spaces/"']
+  passed: True
+
+Overall: PASS (21/21 check-ignore cases + tracked check)
