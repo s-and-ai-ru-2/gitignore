@@ -1,0 +1,31 @@
+Task: R46-T042 — Processing.gitignore (nested path matching and anchoring)
+Git: git version 2.54.0 (Apple Git-157)
+Python: 3.15.2
+Anchored rules in Processing.gitignore: none (0 of 10 rules contain '/')
+
+Scenario [real_template_unanchored]:
+  PASS | .DS_Store                                      | expected: ignored by .DS_Store              | actual: ignored by line 2 (.DS_Store) | root .DS_Store
+  PASS | applet/sketch.class                            | expected: ignored by applet                 | actual: ignored by line 3 (applet) | root applet directory
+  PASS | application.linux-arm64/run.sh                 | expected: ignored by application.linux-arm64 | actual: ignored by line 4 (application.linux-arm64) | root application.linux-arm64 directory
+  PASS | sketches/.DS_Store                             | expected: ignored by .DS_Store              | actual: ignored by line 2 (.DS_Store) | depth-1 .DS_Store
+  PASS | sketches/applet/sketch.class                   | expected: ignored by applet                 | actual: ignored by line 3 (applet) | depth-1 applet directory
+  PASS | sketches/application.linux-arm64/run.sh        | expected: ignored by application.linux-arm64 | actual: ignored by line 4 (application.linux-arm64) | depth-1 application.linux-arm64
+  PASS | sketches/demo/.DS_Store                        | expected: ignored by .DS_Store              | actual: ignored by line 2 (.DS_Store) | depth-2 .DS_Store
+  PASS | sketches/demo/applet/sketch.class              | expected: ignored by applet                 | actual: ignored by line 3 (applet) | depth-2 applet directory
+  PASS | sketches/demo/application.linux-arm64/run.sh   | expected: ignored by application.linux-arm64 | actual: ignored by line 4 (application.linux-arm64) | depth-2 application.linux-arm64
+  PASS | DS_Store                                       | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | missing leading dot does not match .DS_Store
+  PASS | sketches/applets/sketch.class                  | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | plural applets/ does not match applet
+  PASS | sketches/demo/application.linux-arm64.tar.gz   | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | archive suffix does not match application.linux-arm64
+
+Scenario [anchored_contrast_temp]:
+  PASS | .DS_Store                                      | expected: ignored by /.DS_Store             | actual: ignored by line 1 (/.DS_Store) | root matches anchored rule
+  PASS | sketches/.DS_Store                             | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-1 stays visible when anchored with leading /
+  PASS | sketches/demo/.DS_Store                        | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-2 stays visible when anchored with leading /
+  PASS | applet/sketch.class                            | expected: ignored by /applet                | actual: ignored by line 2 (/applet) | root matches anchored rule
+  PASS | sketches/applet/sketch.class                   | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-1 stays visible when anchored with leading /
+  PASS | sketches/demo/applet/sketch.class              | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-2 stays visible when anchored with leading /
+  PASS | application.linux-arm64/run.sh                 | expected: ignored by /application.linux-arm64 | actual: ignored by line 3 (/application.linux-arm64) | root matches anchored rule
+  PASS | sketches/application.linux-arm64/run.sh        | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-1 stays visible when anchored with leading /
+  PASS | sketches/demo/application.linux-arm64/run.sh   | expected: not ignored                       | actual: not ignored (exit 1, visible in git status) | depth-2 stays visible when anchored with leading /
+
+Summary: 21 checks passed across root, depth-1, and depth-2 fixtures.

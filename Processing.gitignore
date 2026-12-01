@@ -1,3 +1,4 @@
+# Unanchored rules (no '/' separator): each matches at the repository root and any subdirectory.
 .DS_Store
 applet
 application.linux-arm64
